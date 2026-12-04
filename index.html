@@ -41,33 +41,68 @@
 </head>
 <body class="bg-[#060913] text-slate-100 min-h-screen flex flex-col relative selection:bg-cyan-500 selection:text-black">
 
-    <!-- 0. ANIMACIÓN DE INTRODUCCIÓN CON VAPOR (AL CARGAR EL SITIO) -->
+    <!-- 0. ANIMACIÓN DE INTRODUCCIÓN CON VIDEO + VAPOR + NUEVO SONIDO (AL CARGAR EL SITIO) -->
     <div id="vape-intro-overlay">
-        <!-- Canvas de partículas de humo -->
-        <canvas id="intro-smoke-canvas" class="smoke-cloud-layer"></canvas>
-
-        <!-- Anillos expansivos de vapor -->
-        <div class="vapor-ring"></div>
-        <div class="vapor-ring"></div>
-        <div class="vapor-ring"></div>
-
-        <!-- Contenido Central Intro -->
-        <div class="relative z-10 text-center px-4 flex flex-col items-center">
-            <div class="relative mb-6">
-                <div class="absolute inset-0 rounded-full bg-cyan-400/20 blur-2xl animate-pulse"></div>
-                <img 
-                    src="logo-vaporale.png" 
-                    alt="VaporAle" 
-                    class="h-28 sm:h-36 w-auto object-contain relative z-10 intro-logo-glow">
+        <!-- Escena de video (silenciado para usar nuestro nuevo sonido personalizado) -->
+        <div id="intro-scene-layer" class="intro-scene-layer">
+            <div id="intro-cyber-bg" class="intro-cyber-bg">
+                <video 
+                    id="intro-video" 
+                    class="intro-video-el" 
+                    src="intro-vape.mp4" 
+                    autoplay 
+                    muted 
+                    playsinline 
+                    preload="auto">
+                </video>
+                <div class="intro-vignette"></div>
+                <div class="intro-scanlines"></div>
             </div>
 
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-bold tracking-widest uppercase shadow-lg shadow-cyan-500/20 mb-3">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                Iniciando experiencia de vapor...
-            </div>
+            <!-- Botón de control de sonido -->
+            <button 
+                type="button" 
+                id="intro-sound-btn"
+                class="absolute top-5 right-5 z-20 px-3.5 py-2 rounded-full bg-black/60 hover:bg-cyan-950/80 border border-cyan-500/35 text-xs font-bold text-cyan-300 flex items-center gap-2 backdrop-blur-md transition">
+                <i id="intro-sound-icon" class="fas fa-volume-mute"></i>
+                <span id="intro-sound-label">Activar sonido</span>
+            </button>
 
-            <span class="text-[11px] text-gray-500 tracking-wider">Toca la pantalla para saltar</span>
+            <!-- Contenido Frontal Intro -->
+            <div class="relative z-10 w-full max-w-md px-6 flex flex-col items-center text-center mt-auto mb-8 sm:mb-12">
+                <div class="relative mb-3">
+                    <div class="absolute inset-0 rounded-full bg-cyan-400/25 blur-2xl animate-pulse"></div>
+                    <img 
+                        src="logo-vaporale.png" 
+                        alt="VaporAle" 
+                        class="h-16 sm:h-20 w-auto object-contain relative z-10 intro-logo-glow">
+                </div>
+
+                <!-- Barra de Progreso Neón Dual -->
+                <div class="w-full max-w-xs space-y-2">
+                    <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase">
+                        <span id="intro-status-text" class="text-cyan-300 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+                            Iniciando experiencia...
+                        </span>
+                        <span id="intro-percent-text" class="text-fuchsia-300 font-mono">0%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-900/90 rounded-full overflow-hidden border border-cyan-500/30 p-[1px]">
+                        <div id="intro-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500 shadow-[0_0_15px_rgba(0,210,255,0.8)] transition-all duration-150"></div>
+                    </div>
+                </div>
+
+                <button 
+                    type="button" 
+                    id="intro-skip-btn"
+                    class="mt-4 px-4 py-1.5 rounded-full bg-black/50 hover:bg-cyan-950/70 border border-white/10 hover:border-cyan-400/40 text-[11px] text-gray-400 hover:text-cyan-200 tracking-wider uppercase transition backdrop-blur-md">
+                    Saltar intro <i class="fas fa-forward ml-1 text-[10px]"></i>
+                </button>
+            </div>
         </div>
+
+        <!-- Canvas de partículas de humo dual a pantalla completa (permanece encima mientras se disipa) -->
+        <canvas id="intro-smoke-canvas" class="smoke-cloud-layer z-[20]"></canvas>
     </div>
 
     <!-- Efectos luminosos fijos de fondo -->
