@@ -1,5 +1,5 @@
 /* Estilos personalizados VaporAle — Paleta Oficial Cyan Eléctrico & Deep Midnight */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
     --bg-dark: #060913;
@@ -17,6 +17,10 @@ body {
     background-color: var(--bg-dark);
     color: #f1f5f9;
     overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
 }
 
 /* Custom scrollbar con acento Cyan */
@@ -381,4 +385,87 @@ body {
     border: 1px solid rgba(0, 210, 255, 0.4);
     color: #ebffff;
     text-shadow: 0 0 8px rgba(0, 210, 255, 0.6);
+}
+
+/* Fondo sutil de grilla Vape Lounge */
+.vape-grid-bg {
+    background-image: 
+        linear-gradient(to right, rgba(0, 210, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 210, 255, 0.04) 1px, transparent 1px);
+    background-size: 42px 42px;
+}
+
+/* Marquee / Cinta infinita de Marcas de Vapeo */
+.vape-marquee-wrap {
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.vape-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 2.5rem;
+    animation: marqueeScroll 28s linear infinite;
+}
+
+.vape-marquee-wrap:hover .vape-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Tarjetas de Estilo de Vapeo (Experiencia) */
+.vape-style-card {
+    background: linear-gradient(160deg, rgba(11, 18, 34, 0.95) 0%, rgba(6, 9, 19, 0.98) 100%);
+    border: 1px solid rgba(0, 210, 255, 0.16);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.vape-style-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00d2ff, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.vape-style-card:hover {
+    border-color: rgba(0, 210, 255, 0.55);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px -10px rgba(0, 210, 255, 0.25);
+}
+
+.vape-style-card:hover::before {
+    opacity: 1;
+}
+
+/* Chips de especificaciones de vapeo (Puffs, Nicotina, Watts) */
+.vape-spec-chip {
+    background: rgba(0, 210, 255, 0.08);
+    border: 1px solid rgba(0, 210, 255, 0.22);
+    color: #bae6fd;
+}
+
+/* Ocultar scrollbar horizontal en filtros */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }

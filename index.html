@@ -182,7 +182,7 @@
     </header>
 
     <!-- 3. HERO BANNER CON VAPOR EN VIVO DE FONDO -->
-    <section class="relative overflow-hidden py-16 lg:py-24 border-b border-cyan-500/15">
+    <section class="relative overflow-hidden py-14 lg:py-20 border-b border-cyan-500/15 vape-grid-bg">
         
         <!-- Canvas de Vapor Ambiental Reactivo -->
         <canvas id="hero-smoke-canvas"></canvas>
@@ -192,52 +192,76 @@
                 
                 <!-- Textos Hero -->
                 <div>
-                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-xs font-bold mb-6">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-500/35 text-cyan-300 text-xs font-bold mb-6 shadow-lg shadow-cyan-500/10">
                         <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                        Tecnología de Vapor • Línea Oficial 2026
+                        Vape Lounge &amp; Cloud Store • Línea 2026
                     </div>
                     
-                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-none">
-                        Siente el flujo, <br>
+                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.05]">
+                        Nubes densas, <br>
                         <span class="bg-gradient-to-r from-white via-cyan-200 to-cyan-400 bg-clip-text text-transparent">
-                            domina el vapor
+                            sabor puro en cada calada
                         </span>.
                     </h1>
                     
                     <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
-                        Bienvenido a <strong>VaporAle</strong>. Los mejores dispositivos descartables, kits recargables y sales premium con autenticidad garantizada y despacho inmediato.
+                        En <strong>VaporAle</strong> seleccionamos los mejores pods desechables, equipos recargables y e-liquids originales. Elige tu intensidad de nicotina, tu perfil favorito y recíbelo hoy.
                     </p>
 
                     <div class="mt-8 flex flex-wrap gap-4">
                         <a href="#catalogo" class="glow-btn text-white font-extrabold px-8 py-4 rounded-xl text-sm flex items-center gap-3 transition">
-                            <i class="fas fa-fire text-cyan-200"></i> Ver Productos
+                            <i class="fas fa-wind text-cyan-100"></i> Explorar Catálogo
                         </a>
-                        <a href="https://wa.me/5491123456789?text=Hola%20VaporAle,%20quiero%20hacer%20una%20consulta" target="_blank" class="glow-btn-outline font-extrabold px-7 py-4 rounded-xl text-sm flex items-center gap-2.5 transition">
-                            <i class="fab fa-whatsapp text-emerald-400 text-base"></i> Hablar por WhatsApp
+                        <a href="https://wa.me/5491123456789?text=Hola%20VaporAle,%20quiero%20asesoramiento%20para%20elegir%20mi%20vape" target="_blank" class="glow-btn-outline font-extrabold px-7 py-4 rounded-xl text-sm flex items-center gap-2.5 transition">
+                            <i class="fab fa-whatsapp text-emerald-400 text-base"></i> Asesoramiento Directo
                         </a>
+                    </div>
+
+                    <!-- Mini Stats de Vapeo -->
+                    <div class="mt-10 pt-6 border-t border-cyan-500/15 grid grid-cols-3 gap-4 max-w-lg">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-cyan-400 font-display">5000+</div>
+                            <div class="text-[11px] text-gray-400 font-medium">Puffs por pod</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-white font-display">Salt &amp; Free</div>
+                            <div class="text-[11px] text-gray-400 font-medium">Sales y E-Liquids</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-cyan-400 font-display">100% QR</div>
+                            <div class="text-[11px] text-gray-400 font-medium">Equipos verificables</div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Tarjeta Visual Destacada con el Isologo Oficial -->
+                <!-- Tarjeta Visual Destacada Vape Lab -->
                 <div class="relative flex justify-center">
-                    <div class="w-full max-w-md aspect-square rounded-3xl p-1 bg-gradient-to-tr from-cyan-400 via-blue-600 to-cyan-200 shadow-2xl shadow-cyan-500/20">
-                        <div class="w-full h-full bg-[#0b1222] rounded-[22px] overflow-hidden relative group flex items-center justify-center p-8">
+                    <div class="w-full max-w-md aspect-square rounded-3xl p-[2px] bg-gradient-to-tr from-cyan-400 via-blue-600 to-fuchsia-500/60 shadow-2xl shadow-cyan-500/20">
+                        <div class="w-full h-full bg-[#080e1c] rounded-[22px] overflow-hidden relative group flex items-center justify-center p-8">
                             
+                            <!-- Tags flotantes de vapeo -->
+                            <div class="absolute top-5 left-5 z-20 px-3 py-1.5 rounded-xl bg-slate-900/85 border border-cyan-500/30 backdrop-blur-md text-[11px] font-bold text-cyan-300 flex items-center gap-1.5">
+                                <i class="fas fa-snowflake text-cyan-400"></i> Ice &amp; Frutales
+                            </div>
+                            <div class="absolute top-5 right-5 z-20 px-3 py-1.5 rounded-xl bg-slate-900/85 border border-blue-500/30 backdrop-blur-md text-[11px] font-bold text-blue-300 flex items-center gap-1.5">
+                                <i class="fas fa-bolt text-cyan-400"></i> Mesh Coil Tech
+                            </div>
+
                             <!-- Resplandor dinámico -->
-                            <div class="absolute inset-0 bg-radial-gradient from-cyan-500/20 via-transparent to-transparent"></div>
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,210,255,0.22)_0%,transparent_65%)]"></div>
                             
                             <img 
                                 src="logo-vaporale.png" 
                                 alt="VaporAle Logo Principal" 
-                                class="w-4/5 h-auto object-contain group-hover:scale-105 transition-transform duration-500 relative z-10 drop-shadow-[0_0_35px_rgba(0,210,255,0.45)]">
+                                class="w-4/5 h-auto object-contain group-hover:scale-105 transition-transform duration-500 relative z-10 drop-shadow-[0_0_40px_rgba(0,210,255,0.55)]">
 
-                            <div class="absolute bottom-4 left-6 right-6 bg-slate-900/80 backdrop-blur-md border border-cyan-500/20 p-3 rounded-xl flex items-center justify-between z-20">
+                            <div class="absolute bottom-4 left-5 right-5 bg-slate-950/85 backdrop-blur-md border border-cyan-500/25 p-3.5 rounded-2xl flex items-center justify-between z-20">
                                 <div>
-                                    <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-widest block">Original Brand</span>
-                                    <span class="text-xs font-black text-white">VaporAle Premium Collection</span>
+                                    <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-widest block">Cloud &amp; Flavor Lab</span>
+                                    <span class="text-xs font-black text-white">VaporAle Official Selection</span>
                                 </div>
-                                <span class="text-xs bg-cyan-400/20 text-cyan-300 font-bold px-2 py-0.5 rounded border border-cyan-400/30">
-                                    100% Genuino
+                                <span class="text-[11px] bg-cyan-400/15 text-cyan-300 font-bold px-2.5 py-1 rounded-lg border border-cyan-400/30">
+                                    💨 Stock Vivo
                                 </span>
                             </div>
                         </div>
@@ -248,46 +272,96 @@
         </div>
     </section>
 
-    <!-- 4. BENEFICIOS / TRUST BADGES -->
-    <section class="border-b border-cyan-500/15 bg-slate-950/60 py-8">
+    <!-- 3.5 CINTA MARQUEE DE MARCAS DE VAPEO -->
+    <div class="bg-[#040711] border-b border-cyan-500/15 py-3.5 vape-marquee-wrap">
+        <div class="vape-marquee-track text-xs font-black tracking-[0.2em] uppercase text-slate-400 items-center">
+            <span class="text-cyan-400 flex items-center gap-2"><i class="fas fa-wind"></i> ELF BAR</span>
+            <span>•</span>
+            <span class="text-white">LOST MARY</span>
+            <span>•</span>
+            <span class="text-cyan-300">VAPORESSO</span>
+            <span>•</span>
+            <span class="text-white">VOOPOO</span>
+            <span>•</span>
+            <span class="text-cyan-400">NASTY JUICE</span>
+            <span>•</span>
+            <span class="text-white">BLVK UNICORN</span>
+            <span>•</span>
+            <span class="text-cyan-300">IGNITE</span>
+            <span>•</span>
+            <span class="text-white">OXVA</span>
+            <span>•</span>
+            <!-- Duplicado para loop continuo -->
+            <span class="text-cyan-400 flex items-center gap-2"><i class="fas fa-wind"></i> ELF BAR</span>
+            <span>•</span>
+            <span class="text-white">LOST MARY</span>
+            <span>•</span>
+            <span class="text-cyan-300">VAPORESSO</span>
+            <span>•</span>
+            <span class="text-white">VOOPOO</span>
+            <span>•</span>
+            <span class="text-cyan-400">NASTY JUICE</span>
+            <span>•</span>
+            <span class="text-white">BLVK UNICORN</span>
+            <span>•</span>
+            <span class="text-cyan-300">IGNITE</span>
+            <span>•</span>
+            <span class="text-white">OXVA</span>
+            <span>•</span>
+        </div>
+    </div>
+
+    <!-- 4. EXPERIENCIAS DE VAPEO (ACCESOS RÁPIDOS POR ESTILO) -->
+    <section class="border-b border-cyan-500/15 bg-slate-950/50 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
-                <div class="flex flex-col md:flex-row items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-lg shadow-lg shadow-cyan-500/10">
-                        <i class="fas fa-box-open"></i>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+                <div>
+                    <span class="text-[11px] font-black text-cyan-400 uppercase tracking-widest">Guía Rápida</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-white">¿Qué estilo de vapeo buscas hoy?</h2>
+                </div>
+                <span class="text-xs text-gray-400">Haz clic para filtrar el catálogo al instante</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="#catalogo" onclick="setCategory('desechables')" class="vape-style-card rounded-2xl p-5 flex items-start gap-4 group">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-fire"></i>
                     </div>
                     <div>
-                        <h4 class="text-sm font-bold text-white">Paquete Sellado</h4>
-                        <p class="text-xs text-gray-400">Embalaje discreto y seguro</p>
+                        <h3 class="text-sm font-black text-white group-hover:text-cyan-400 transition-colors">Pods Desechables</h3>
+                        <p class="text-xs text-gray-400 mt-1">Listos para vapear. 5000+ puffs y sabores intensos.</p>
                     </div>
-                </div>
-                <div class="flex flex-col md:flex-row items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-lg">
-                        <i class="fas fa-certificate"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-sm font-bold text-white">100% Originales</h4>
-                        <p class="text-xs text-gray-400">Verificación por código QR</p>
-                    </div>
-                </div>
-                <div class="flex flex-col md:flex-row items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg">
-                        <i class="fab fa-whatsapp"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-sm font-bold text-white">Atención Rápida</h4>
-                        <p class="text-xs text-gray-400">Soporte directo por WhatsApp</p>
-                    </div>
-                </div>
-                <div class="flex flex-col md:flex-row items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-lg">
+                </a>
+
+                <a href="#catalogo" onclick="setCategory('kits')" class="vape-style-card rounded-2xl p-5 flex items-start gap-4 group">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl shrink-0 group-hover:scale-110 transition-transform">
                         <i class="fas fa-bolt"></i>
                     </div>
                     <div>
-                        <h4 class="text-sm font-bold text-white">Entrega Veloz</h4>
-                        <p class="text-xs text-gray-400">Despacho en el mismo día</p>
+                        <h3 class="text-sm font-black text-white group-hover:text-cyan-400 transition-colors">Kits &amp; Mods</h3>
+                        <p class="text-xs text-gray-400 mt-1">Recargables con flujo de aire regulable y gran batería.</p>
                     </div>
-                </div>
+                </a>
+
+                <a href="#catalogo" onclick="setCategory('liquidos')" class="vape-style-card rounded-2xl p-5 flex items-start gap-4 group">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-300 text-xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-white group-hover:text-cyan-400 transition-colors">E-Liquids &amp; Sales</h3>
+                        <p class="text-xs text-gray-400 mt-1">Nic Salt y Freebase. Frutales, Ice, mentas y dulces.</p>
+                    </div>
+                </a>
+
+                <a href="#catalogo" onclick="setCategory('accesorios')" class="vape-style-card rounded-2xl p-5 flex items-start gap-4 group">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-white group-hover:text-cyan-400 transition-colors">Coils &amp; Repuestos</h3>
+                        <p class="text-xs text-gray-400 mt-1">Resistencias Mesh, cartuchos y carga segura.</p>
+                    </div>
+                </a>
             </div>
         </div>
     </section>
@@ -296,20 +370,42 @@
     <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14">
         
         <!-- Encabezado de la Sección -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
                 <span class="text-xs font-black text-cyan-400 uppercase tracking-widest flex items-center gap-2">
                     <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
                     Catálogo Oficial
                 </span>
-                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Dispositivos & Sabores</h2>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Dispositivos &amp; Sabores</h2>
             </div>
             <span id="results-count" class="text-xs text-cyan-300 font-semibold bg-slate-900 border border-cyan-500/20 px-3 py-1.5 rounded-lg"></span>
         </div>
 
         <!-- Filtros de Categorías (Pills) -->
-        <div class="flex items-center gap-2.5 overflow-x-auto pb-4 no-scrollbar mb-8" id="categories-container">
+        <div class="flex items-center gap-2.5 overflow-x-auto pb-3 no-scrollbar mb-4" id="categories-container">
             <!-- Renderizado dinámico desde app.js -->
+        </div>
+
+        <!-- Filtros Rápidos por Perfil de Sabor / Intensidad -->
+        <div class="flex flex-wrap items-center gap-2 mb-8 pb-4 border-b border-cyan-500/10" id="flavor-tags-container">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mr-1 flex items-center gap-1.5">
+                <i class="fas fa-sliders-h text-cyan-400"></i> Perfil:
+            </span>
+            <button onclick="setFlavorTag('')" data-flavor="" class="flavor-tag-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition">
+                Todos
+            </button>
+            <button onclick="setFlavorTag('ice')" data-flavor="ice" class="flavor-tag-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-gray-400 hover:text-white border border-cyan-500/15 transition">
+                ❄️ Ice / Frescos
+            </button>
+            <button onclick="setFlavorTag('5000')" data-flavor="5000" class="flavor-tag-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-gray-400 hover:text-white border border-cyan-500/15 transition">
+                💨 5000+ Puffs
+            </button>
+            <button onclick="setFlavorTag('salt')" data-flavor="salt" class="flavor-tag-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-gray-400 hover:text-white border border-cyan-500/15 transition">
+                💧 Nic Salt
+            </button>
+            <button onclick="setFlavorTag('mah')" data-flavor="mah" class="flavor-tag-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-gray-400 hover:text-white border border-cyan-500/15 transition">
+                🔋 Recargables
+            </button>
         </div>
 
         <!-- Grilla de Productos -->

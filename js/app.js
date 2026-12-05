@@ -28,6 +28,7 @@ function getActiveProducts() {
 
 // Estado de la aplicación
 let activeCategory = "all";
+let activeFlavorTag = "";
 let searchQuery = "";
 let cart = [];
 
@@ -92,6 +93,36 @@ function setCategory(categoryId) {
     renderProducts();
 }
 
+function setFlavorTag(tag) {
+    activeFlavorTag = tag;
+    const buttons = document.querySelectorAll(".flavor-tag-btn");
+    buttons.forEach(btn => {
+        const btnTag = btn.getAttribute("data-flavor") || "";
+        if (btnTag === tag) {
+            btn.className = "flavor-tag-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition";
+        } else {
+            btn.className = "flavor-tag-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-gray-400 hover:text-white border border-cyan-500/15 transition";
+        }
+    });
+    renderProducts();
+}
+
+// Helper para renderizar chips de especificaciones de vapeo
+function renderSpecChips(specsText) {
+    if (!specsText) return "";
+    const parts = specsText.split("•").map(s => s.trim()).filter(Boolean);
+    return `
+        <div class="flex flex-wrap gap-1.5 mt-2">
+            ${parts.map((part, idx) => `
+                <span class="vape-spec-chip text-[11px] font-semibold px-2 py-0.5 rounded-md inline-flex items-center gap-1">
+                    <i class="fas ${idx === 0 ? 'fa-wind' : 'fa-tint'} text-[9px] text-cyan-400"></i>
+                    ${part}
+                </span>
+            `).join("")}
+        </div>
+    `;
+}
+
 // 3. Renderizado del Catálogo de Productos
 function renderProducts() {
     const grid = document.getElementById("products-grid");
@@ -103,10 +134,10 @@ function renderProducts() {
 
     const filtered = products.filter(prod => {
         const matchesCategory = activeCategory === "all" || prod.category === activeCategory;
-        const matchesSearch = prod.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                              (prod.brand && prod.brand.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                              (prod.specs && prod.specs.toLowerCase().includes(searchQuery.toLowerCase()));
-        return matchesCategory && matchesSearch;
+        const searchableText = `${prod.name} ${prod.brand || ""} ${prod.specs || ""} ${prod.description || ""}`.toLowerCase();
+        const matchesSearch = searchableText.includes(searchQuery.toLowerCase());
+        const matchesFlavor = !activeFlavorTag || searchableText.includes(activeFlavorTag.toLowerCase());
+        return matchesCategory && matchesSearch && matchesFlavor;
     });
 
     if (countLabel) {
@@ -118,7 +149,7 @@ function renderProducts() {
             <div class="col-span-full py-16 text-center text-gray-500">
                 <i class="fas fa-smoking text-5xl mb-4 text-cyan-500/40 animate-pulse block"></i>
                 <h3 class="text-xl font-bold text-gray-300">No encontramos ningún producto</h3>
-                <p class="text-sm mt-1">Prueba con otra palabra clave o cambia de categoría.</p>
+                <p class="text-sm mt-1">Prueba con otra palabra clave, perfil o cambia de categoría.</p>
                 <button onclick="clearFilters()" class="mt-4 px-5 py-2.5 glow-btn text-white rounded-xl text-xs font-bold">
                     Ver todos los productos
                 </button>
@@ -127,24 +158,30 @@ function renderProducts() {
         return;
     }
 
-    grid.innerHTML = filtered.map(prod => `
-        <div class="glow-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+    grid.innerHTML = filtered.map(prod => {
+        const isOutOfStock = prod.inStock === false;
+        return `
+        <div class="glow-card rounded-2xl overflow-hidden flex flex-col justify-between group ${isOutOfStock ? 'opacity-75' : ''}">
             <div class="relative overflow-hidden cursor-pointer bg-slate-950" onclick="openProductModal('${prod.id}')">
                 <img 
                     src="${prod.image || 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80'}" 
                     alt="${prod.name}" 
-                    class="w-full h-56 object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    class="w-full h-56 object-cover object-center group-hover:scale-105 transition-transform duration-500 ${isOutOfStock ? 'grayscale' : ''}"
                     loading="lazy"
                     onerror="this.src='https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80'">
                 
-                ${prod.badge ? `
+                ${isOutOfStock ? `
+                    <span class="absolute top-3 left-3 bg-red-950/90 border border-red-500/50 text-red-300 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
+                        Agotado
+                    </span>
+                ` : (prod.badge ? `
                     <span class="absolute top-3 left-3 badge-cyan text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
                         ${prod.badge}
                     </span>
-                ` : ""}
+                ` : "")}
 
                 ${prod.brand ? `
-                    <span class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-md text-cyan-300 text-xs px-2.5 py-1 rounded-lg border border-cyan-500/20 font-semibold">
+                    <span class="absolute bottom-3 right-3 bg-black/75 backdrop-blur-md text-cyan-300 text-xs px-2.5 py-1 rounded-lg border border-cyan-500/25 font-semibold">
                         ${prod.brand}
                     </span>
                 ` : ""}
@@ -155,40 +192,54 @@ function renderProducts() {
                     <h3 class="text-base font-extrabold text-white group-hover:text-cyan-400 transition-colors line-clamp-1 cursor-pointer" onclick="openProductModal('${prod.id}')">
                         ${prod.name}
                     </h3>
-                    ${prod.specs ? `
-                        <p class="text-xs text-cyan-400/90 font-medium mt-1 flex items-center gap-1.5">
-                            <i class="fas fa-check-circle text-[10px] text-cyan-400"></i> ${prod.specs}
-                        </p>
-                    ` : ""}
-                    <p class="text-xs text-gray-400 mt-2 line-clamp-2 leading-relaxed">
+                    ${renderSpecChips(prod.specs)}
+                    <p class="text-xs text-gray-400 mt-2.5 line-clamp-2 leading-relaxed">
                         ${prod.description || ""}
                     </p>
                 </div>
 
-                <div class="mt-5 pt-4 border-t border-cyan-500/10 flex items-center justify-between">
+                <div class="mt-5 pt-4 border-t border-cyan-500/10 flex items-center justify-between gap-2">
                     <div>
                         <span class="text-[10px] text-gray-400 uppercase font-bold tracking-wider">Precio</span>
                         <div class="text-xl font-black text-white">
                             ${config.currency}${Number(prod.price).toLocaleString()}
                         </div>
                     </div>
-                    <button 
-                        onclick="addToCart('${prod.id}')"
-                        class="glow-btn text-white px-4 py-2.5 rounded-xl text-xs font-black flex items-center gap-2 active:scale-95 transition-all">
-                        <i class="fas fa-cart-plus"></i>
-                        <span>Agregar</span>
-                    </button>
+                    <div class="flex items-center gap-2">
+                        <button 
+                            onclick="openProductModal('${prod.id}')"
+                            class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-cyan-500/20 text-cyan-300 flex items-center justify-center transition"
+                            title="Ver detalles">
+                            <i class="fas fa-eye text-xs"></i>
+                        </button>
+                        ${isOutOfStock ? `
+                            <button 
+                                disabled
+                                class="bg-slate-800 text-gray-500 px-4 py-2.5 rounded-xl text-xs font-bold cursor-not-allowed">
+                                Sin Stock
+                            </button>
+                        ` : `
+                            <button 
+                                onclick="addToCart('${prod.id}')"
+                                class="glow-btn text-white px-4 py-2.5 rounded-xl text-xs font-black flex items-center gap-2 active:scale-95 transition-all">
+                                <i class="fas fa-cart-plus"></i>
+                                <span>Agregar</span>
+                            </button>
+                        `}
+                    </div>
                 </div>
             </div>
         </div>
-    `).join("");
+    `}).join("");
 }
 
 function clearFilters() {
     activeCategory = "all";
+    activeFlavorTag = "";
     searchQuery = "";
     const searchInput = document.getElementById("search-input");
     if (searchInput) searchInput.value = "";
+    setFlavorTag("");
     renderCategories();
     renderProducts();
 }
@@ -388,19 +439,18 @@ function openProductModal(productId) {
     const container = document.getElementById("product-modal-content");
     if (!modal || !container) return;
 
+    const isOutOfStock = product.inStock === false;
+
     container.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-            <div class="rounded-2xl overflow-hidden bg-slate-950 border border-cyan-500/20">
-                <img src="${product.image || 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80'}" alt="${product.name}" class="w-full h-80 object-cover" onerror="this.src='https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80'">
+            <div class="rounded-2xl overflow-hidden bg-slate-950 border border-cyan-500/20 relative">
+                <img src="${product.image || 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80'}" alt="${product.name}" class="w-full h-80 object-cover ${isOutOfStock ? 'grayscale' : ''}" onerror="this.src='https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80'">
+                ${isOutOfStock ? `<span class="absolute top-3 left-3 bg-red-950/90 border border-red-500/50 text-red-300 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Agotado</span>` : ""}
             </div>
             <div>
                 <span class="text-xs uppercase tracking-wider font-bold text-cyan-400">${product.brand || 'VaporAle'} • ${product.category}</span>
                 <h2 class="text-2xl font-black text-white mt-1">${product.name}</h2>
-                ${product.specs ? `
-                    <div class="inline-block bg-cyan-950/80 border border-cyan-500/30 text-cyan-300 text-xs px-3 py-1 rounded-full font-semibold mt-2">
-                        ${product.specs}
-                    </div>
-                ` : ""}
+                ${renderSpecChips(product.specs)}
                 <p class="text-sm text-gray-300 mt-4 leading-relaxed">${product.description || ""}</p>
                 <div class="mt-6">
                     <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Precio</span>
@@ -409,11 +459,17 @@ function openProductModal(productId) {
                     </div>
                 </div>
                 <div class="mt-6 flex gap-3">
-                    <button 
-                        onclick="addToCart('${product.id}'); closeProductModal();"
-                        class="flex-1 glow-btn text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2">
-                        <i class="fas fa-cart-plus"></i> Agregar al carrito
-                    </button>
+                    ${isOutOfStock ? `
+                        <button disabled class="flex-1 bg-slate-800 text-gray-500 py-3.5 rounded-xl font-bold cursor-not-allowed">
+                            Sin Stock Disponible
+                        </button>
+                    ` : `
+                        <button 
+                            onclick="addToCart('${product.id}'); closeProductModal();"
+                            class="flex-1 glow-btn text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2">
+                            <i class="fas fa-cart-plus"></i> Agregar al carrito
+                        </button>
+                    `}
                     <button 
                         onclick="closeProductModal()"
                         class="px-5 py-3.5 bg-slate-800 hover:bg-slate-700 text-gray-300 rounded-xl font-bold text-sm">
