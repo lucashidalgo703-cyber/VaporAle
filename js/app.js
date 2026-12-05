@@ -111,11 +111,12 @@ function setFlavorTag(tag) {
 function renderSpecChips(specsText) {
     if (!specsText) return "";
     const parts = specsText.split("•").map(s => s.trim()).filter(Boolean);
+    const icons = ["fa-bolt", "fa-cog", "fa-tint"];
     return `
         <div class="flex flex-wrap gap-1.5 mt-2">
             ${parts.map((part, idx) => `
                 <span class="vape-spec-chip text-[11px] font-semibold px-2 py-0.5 rounded-md inline-flex items-center gap-1">
-                    <i class="fas ${idx === 0 ? 'fa-wind' : 'fa-tint'} text-[9px] text-cyan-400"></i>
+                    <i class="fas ${icons[idx % icons.length]} text-[9px] text-cyan-400"></i>
                     ${part}
                 </span>
             `).join("")}
@@ -134,7 +135,7 @@ function renderProducts() {
 
     const filtered = products.filter(prod => {
         const matchesCategory = activeCategory === "all" || prod.category === activeCategory;
-        const searchableText = `${prod.name} ${prod.brand || ""} ${prod.specs || ""} ${prod.description || ""}`.toLowerCase();
+        const searchableText = `${prod.name} ${prod.brand || ""} ${prod.badge || ""} ${prod.specs || ""} ${prod.description || ""}`.toLowerCase();
         const matchesSearch = searchableText.includes(searchQuery.toLowerCase());
         const matchesFlavor = !activeFlavorTag || searchableText.includes(activeFlavorTag.toLowerCase());
         return matchesCategory && matchesSearch && matchesFlavor;
